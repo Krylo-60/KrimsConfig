@@ -213,13 +213,13 @@ private fun Branding() {
             Image(
                 painter = logo,
                 contentDescription = null,
-                colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalTheme.current.accentColor),
+                colorFilter = rememberAccentBrandTint(logoPath),
                 modifier = Modifier.size(22.dp)
             )
         }
         Text(
             "KRIMS CONFIG",
-            color = LocalTheme.current.accentColor,
+            color = LocalTheme.current.textColor,
             fontSize = LocalTheme.current.typography.title.fontSize,
             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
         )
