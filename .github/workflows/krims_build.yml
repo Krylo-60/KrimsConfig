@@ -11,7 +11,20 @@ concurrency:
 
 jobs:
   build:
+    name: Build ${{ matrix.node }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node:
+          - 1.8.9-ornithe
+          - 1.21.1-fabric
+          - 1.21.11-fabric
+          - 26.1-fabric
+          - 26.2-fabric
+          - 26.3-fabric
+          - 26.4-fabric
+
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,11 +39,11 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Krims Config
-        run: ./gradlew :minecraft:26.4-fabric:build --no-daemon
+      - name: Build Krims Config (${{ matrix.node }})
+        run: ./gradlew ":minecraft:${{ matrix.node }}:assemble" --no-daemon
 
       - name: Upload KrimsConfig JAR
         uses: actions/upload-artifact@v4
         with:
-          name: KrimsConfig-26.4-fabric
-          path: minecraft/versions/26.4-fabric/build/libs/*.jar
+          name: KrimsConfig-${{ matrix.node }}
+          path: minecraft/versions/${{ matrix.node }}/build/libs/*.jar
