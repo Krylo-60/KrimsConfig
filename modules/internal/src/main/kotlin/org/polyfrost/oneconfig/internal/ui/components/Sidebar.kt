@@ -202,14 +202,28 @@ private fun TrackOverflow(key: Any, enabled: Boolean = true, content: @Composabl
 
 @Composable
 private fun Branding() {
-    val logoPath = LocalTheme.current.logoPath
-    val logo = rememberSvgResourcePainter(logoPath) ?: return
-    Image(
-        painter = logo,
-        contentDescription = null,
-        colorFilter = rememberAccentBrandTint(logoPath),
-        modifier = Modifier.size(167.dp, 19.dp).accentGradientFill()
-    )
+    val logoPath = "assets/oneconfig/brand/oneconfig-icon.svg"
+    val logo = rememberSvgResourcePainter(logoPath)
+    Row(
+        modifier = Modifier.padding(horizontal = 16.dp).accentGradientFill(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (logo != null) {
+            Image(
+                painter = logo,
+                contentDescription = null,
+                colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalTheme.current.accentColor),
+                modifier = Modifier.size(22.dp)
+            )
+        }
+        Text(
+            "KRIMS CONFIG",
+            color = LocalTheme.current.accentColor,
+            fontSize = LocalTheme.current.typography.title.fontSize,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+        )
+    }
 }
 
 @Composable

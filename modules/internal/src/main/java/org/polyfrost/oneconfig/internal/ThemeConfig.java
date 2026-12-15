@@ -45,8 +45,8 @@ public class ThemeConfig extends Config {
     @Include
     public static String activeTheme = "Polyfrosted Dark";
 
-    @Color(title = "Accent Color", description = "The accent color of the OneConfig Interface", icon = "paintbrush", gradient = true)
-    public static PolyColor accentColor = new PolyColor(0xFF2B4BFF);
+    @Color(title = "Accent Color", description = "The accent color of the Krims Config Interface", icon = "paintbrush", gradient = true)
+    public static PolyColor accentColor = new PolyColor(0xFF00E5FF);
 
     @Switch(title = "Animations", description = "Turns every animation in OneConfig on or off", icon = "refresh")
     public static boolean animations = true;
