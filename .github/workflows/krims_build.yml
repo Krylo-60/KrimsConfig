@@ -40,10 +40,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build Krims Config (${{ matrix.node }})
-        run: ./gradlew ":minecraft:${{ matrix.node }}:assemble" --no-daemon
+        run: ./gradlew ":minecraft:${{ matrix.node }}:bundleJar" --no-daemon
 
       - name: Upload KrimsConfig JAR
         uses: actions/upload-artifact@v4
         with:
           name: KrimsConfig-${{ matrix.node }}
-          path: minecraft/versions/${{ matrix.node }}/build/libs/*.jar
+          path: minecraft/versions/${{ matrix.node }}/build/dist/*.jar
