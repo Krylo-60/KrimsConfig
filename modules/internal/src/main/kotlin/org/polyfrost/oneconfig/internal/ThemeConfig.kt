@@ -167,7 +167,7 @@ open class ThemeConfig : Config("themes.json", "assets/oneconfig/brand/oneconfig
 
         @Include @JvmField var activeTheme: String = "Polyfrosted Dark"
 
-        @Color(title = "Accent Color", description = "The accent color of the OneConfig Interface", icon = "paintbrush", gradient = true) @JvmField var accentColor: PolyColor = PolyColor(0xFF2B4BFF.toInt())
+        @Color(title = "Accent Color", description = "The accent color of the Krims Config Interface", icon = "paintbrush", gradient = true) @JvmField var accentColor: PolyColor = PolyColor(0xFF00E5FF.toInt())
 
         @Switch(title = "Animations", description = "Turns every animation in OneConfig on or off", icon = "refresh") @JvmField var animations: Boolean = true
 
